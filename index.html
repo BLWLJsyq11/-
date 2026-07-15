@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111827" />
+  <title>数智选 · 智能数码选购助手</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --ink: #151b2f;
+      --muted: #687188;
+      --line: #e7eaf1;
+      --card: rgba(255, 255, 255, .88);
+      --blue: #4f63ff;
+      --violet: #8c5bff;
+      --teal: #14b8a6;
+      --shadow: 0 18px 55px rgba(38, 54, 90, .10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .shell { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+    nav { height: 80px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; gap: 11px; align-items: center; font-size: 20px; font-weight: 850; letter-spacing: -.5px; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; color: white; background: linear-gradient(135deg, var(--blue), var(--violet)); box-shadow: 0 8px 20px rgba(79,99,255,.32); }
+    .nav-links { display: flex; gap: 28px; align-items: center; color: var(--muted); font-size: 14px; }
+    .nav-links a { color: inherit; text-decoration: none; }
+    .nav-cta, .primary-btn { border: 0; color: #fff; background: #1a2034; border-radius: 12px; padding: 11px 16px; font-weight: 700; }
+    .hero { min-height: 460px; border-radius: 30px; padding: 62px; overflow: hidden; position: relative; color: white; background: linear-gradient(122deg, #121a31 0%, #293b86 50%, #794dd4 100%); }
+    .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; filter: blur(1px); opacity: .6; }
+    .hero::before { width: 430px; height: 430px; right: -90px; top: -155px; background: radial-gradient(circle at 30% 30%, #92fff0, transparent 59%); }
+    .hero::after { width: 330px; height: 330px; right: 165px; bottom: -190px; background: radial-gradient(circle, #ff9dce, transparent 62%); }
+    .hero-copy { position: relative; z-index: 1; max-width: 650px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,.19); color: #e8ecff; border-radius: 99px; padding: 8px 11px; font-size: 13px; background: rgba(255,255,255,.09); }
+    h1 { margin: 21px 0 15px; font-size: clamp(39px, 5vw, 66px); line-height: 1.1; letter-spacing: -3px; }
+    .hero p { max-width: 570px; font-size: 17px; line-height: 1.75; color: #d5dcff; }
+    .hero-actions { display: flex; gap: 12px; margin-top: 27px; }
+    .hero .primary-btn { background: white; color: #222943; padding: 13px 20px; }
+    .ghost-btn { padding: 12px 18px; color: white; border: 1px solid rgba(255,255,255,.3); border-radius: 12px; background: rgba(255,255,255,.08); }
+    .hero-stat { position: absolute; z-index: 2; right: 54px; bottom: 52px; width: 245px; padding: 17px; border: 1px solid rgba(255,255,255,.23); border-radius: 18px; background: rgba(18, 27, 59, .50); backdrop-filter: blur(14px); }
+    .hero-stat strong { display: block; font-size: 27px; letter-spacing: -1px; }
+    .hero-stat span { color: #cdd4ff; font-size: 13px; }
+    .main-grid { display: grid; grid-template-columns: 430px 1fr; gap: 25px; align-items: start; margin: -56px 28px 0; position: relative; z-index: 2; }
+    .panel { border: 1px solid rgba(224,229,240,.88); border-radius: 24px; background: var(--card); box-shadow: var(--shadow); backdrop-filter: blur(16px); }
+    .selector { padding: 27px; }
+    .panel-title { margin: 0; font-size: 20px; letter-spacing: -.5px; }
+    .panel-subtitle { color: var(--muted); font-size: 13px; margin: 8px 0 23px; }
+    .step { display: flex; gap: 11px; align-items: center; margin: 23px 0 12px; font-size: 14px; font-weight: 750; }
+    .step i { font-style: normal; width: 22px; height: 22px; display: grid; place-items: center; color: white; border-radius: 50%; background: var(--blue); font-size: 12px; }
+    .category-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .category-btn { min-height: 79px; padding: 9px 5px; border: 1px solid var(--line); border-radius: 13px; color: #535d75; background: #fff; transition: .2s; }
+    .category-btn span { display: block; font-size: 22px; margin-bottom: 6px; }
+    .category-btn small { font-size: 12px; }
+    .category-btn.active { border-color: var(--blue); color: var(--blue); background: #f0f2ff; box-shadow: inset 0 0 0 1px var(--blue); }
+    .budget-row, .range-label { display: flex; align-items: center; justify-content: space-between; }
+    .budget-row b { color: var(--blue); font-size: 19px; }
+    input[type="range"] { width: 100%; accent-color: var(--blue); margin: 13px 0 2px; }
+    .range-label { color: #99a2b6; font-size: 11px; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip { padding: 9px 11px; color: #59637a; border: 1px solid var(--line); border-radius: 10px; background: white; font-size: 13px; transition: .2s; }
+    .chip.active { color: #fff; border-color: var(--blue); background: var(--blue); }
+    .find-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 24px; padding: 14px; border: 0; border-radius: 13px; color: white; font-weight: 750; background: linear-gradient(100deg, var(--blue), var(--violet)); box-shadow: 0 12px 25px rgba(87,87,237,.22); }
+    .results { min-height: 580px; padding: 27px; }
+    .results-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .match-note { margin-top: 7px; color: var(--muted); font-size: 13px; }
+    .match-note b { color: var(--blue); }
+    .sort { padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; color: #69728a; background: white; font-size: 12px; }
+    .recommendation { display: grid; grid-template-columns: 112px 1fr auto; gap: 18px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); animation: show .35s ease both; }
+    @keyframes show { from { transform: translateY(9px); opacity: 0; } to { transform: none; opacity: 1; } }
+    .device-art { height: 96px; border-radius: 18px; display: grid; place-items: center; font-size: 50px; background: linear-gradient(135deg, var(--tint), white); }
+    .device-heading { display: flex; align-items: center; gap: 9px; }
+    .device-heading h3 { margin: 0; font-size: 17px; letter-spacing: -.35px; }
+    .tag { color: #127b71; border-radius: 6px; padding: 4px 6px; background: #def9f4; font-size: 11px; font-weight: 700; }
+    .device-info p { margin: 8px 0 10px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .specs { display: flex; gap: 12px; flex-wrap: wrap; color: #687188; font-size: 12px; }
+    .specs span::before { content: "•"; color: var(--blue); margin-right: 5px; }
+    .score { min-width: 82px; text-align: center; }
+    .score b { display: block; color: var(--blue); font-size: 27px; letter-spacing: -1px; }
+    .score span { color: #8e96a8; font-size: 11px; }
+    .insight { display: flex; gap: 12px; margin-top: 17px; padding: 14px; border: 1px solid #dee3ff; border-radius: 14px; color: #59637c; background: #f5f6ff; font-size: 13px; line-height: 1.55; }
+    .insight .spark { font-size: 20px; }
+    .section { margin-top: 80px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; margin-bottom: 20px; }
+    .section h2 { margin: 0; font-size: 29px; letter-spacing: -1px; }
+    .section-head p { color: var(--muted); margin: 8px 0 0; font-size: 14px; }
+    .view-all { border: 0; color: var(--blue); background: none; font-weight: 750; }
+    .scenario-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .scenario { min-height: 156px; padding: 20px; text-align: left; border: 1px solid var(--line); border-radius: 18px; background: white; transition: .2s; }
+    .scenario:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: #cad1ff; }
+    .scenario .emoji { font-size: 29px; }
+    .scenario strong { display: block; margin: 17px 0 6px; font-size: 15px; }
+    .scenario small { color: var(--muted); line-height: 1.4; }
+    footer { display: flex; justify-content: space-between; padding: 42px 0; color: #8e96a8; font-size: 12px; }
+    @media (max-width: 950px) { .main-grid { grid-template-columns: 1fr; margin: -34px 0 0; } .hero { padding: 42px; } .hero-stat { display: none; } .scenario-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .shell { padding: 0 16px; } nav { height: 65px; } .nav-links { display: none; } .hero { min-height: 410px; padding: 32px 25px; border-radius: 20px; } h1 { letter-spacing: -2px; } .main-grid { gap: 16px; } .selector, .results { padding: 20px; border-radius: 18px; } .recommendation { grid-template-columns: 72px 1fr; gap: 12px; } .device-art { height: 72px; font-size: 35px; } .score { grid-column: 2; text-align: left; display: flex; gap: 8px; align-items: baseline; } .score b { font-size: 20px; } .scenario-grid { grid-template-columns: 1fr 1fr; gap: 10px; } .section { margin-top: 55px; } footer { display: block; line-height: 2; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <nav>
+      <div class="brand"><span class="brand-mark">✦</span>数智选</div>
+      <div class="nav-links"><a href="#finder">智能选购</a><a href="#scenarios">场景方案</a><a href="#about">选购指南</a></div>
+      <button class="nav-cta" onclick="document.querySelector('#finder').scrollIntoView()">开始选购</button>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">✦ AI 需求匹配引擎 · 已服务 24,800+ 次选择</div>
+        <h1>每一分钱，<br>都花在真正需要的地方。</h1>
+        <p>告诉我们预算与使用习惯，数智选会从性能、续航、影像、便携性和未来可用性中，为你找到更合适的数码产品。</p>
+        <div class="hero-actions"><button class="primary-btn" onclick="document.querySelector('#finder').scrollIntoView()">帮我智能选购 →</button><button class="ghost-btn" onclick="loadScenario('student')">看看学生党方案</button></div>
+      </div>
+      <div class="hero-stat"><strong>91.6%</strong><span>用户表示推荐结果比自己盲选更合适</span></div>
+    </section>
+
+    <main class="main-grid" id="finder">
+      <aside class="panel selector">
+        <h2 class="panel-title">告诉我你的需求</h2>
+        <p class="panel-subtitle">只需 30 秒，生成适合你的选购清单。</p>
+        <div class="step"><i>1</i> 想选什么数码产品？</div>
+        <div class="category-grid" id="categories"></div>
+        <div class="step"><i>2</i> 预算范围</div>
+        <div class="budget-row"><span>参考总预算</span><b id="budgetValue">¥5,000</b></div>
+        <input id="budget" type="range" min="1000" max="15000" step="500" value="5000" />
+        <div class="range-label"><span>¥1,000</span><span>¥15,000+</span></div>
+        <div class="step"><i>3</i> 你更在意什么？</div>
+        <div class="chips" id="priorities"></div>
+        <div class="step"><i>4</i> 主要使用场景</div>
+        <div class="chips" id="usages"></div>
+        <button class="find-btn" id="findBtn">✦ 生成智能推荐</button>
+      </aside>
+
+      <section class="panel results" aria-live="polite">
+        <div class="results-header">
+          <div><h2 class="panel-title">为你匹配的产品</h2><div class="match-note">根据你的需求，推荐 <b id="resultCount">3</b> 个优先考虑的选择</div></div>
+          <button class="sort" id="sortBtn">按匹配度排序 ↓</button>
+        </div>
+        <div id="recommendations"></div>
+        <div class="insight"><span class="spark">✦</span><div><b>AI 选购洞察：</b><span id="insightText">对大多数人来说，优先保证核心体验，再为高频需求预留预算，往往比堆叠参数更划算。</span></div></div>
+      </section>
+    </main>
+
+    <section class="section" id="scenarios">
+      <div class="section-head"><div><h2>不知道怎么描述需求？</h2><p>选择一个常见场景，快速填入推荐条件。</p></div><button class="view-all" onclick="document.querySelector('#finder').scrollIntoView()">自定义需求 →</button></div>
+      <div class="scenario-grid">
+        <button class="scenario" onclick="loadScenario('student')"><span class="emoji">📚</span><strong>学生党全能装备</strong><small>学习、追剧、偶尔游戏，控制预算</small></button>
+        <button class="scenario" onclick="loadScenario('creator')"><span class="emoji">🎬</span><strong>内容创作工作流</strong><small>剪辑修图、色彩准确、效率优先</small></button>
+        <button class="scenario" onclick="loadScenario('travel')"><span class="emoji">🧳</span><strong>旅行记录搭子</strong><small>轻便、影像优秀、续航安心</small></button>
+        <button class="scenario" onclick="loadScenario('gaming')"><span class="emoji">🎮</span><strong>沉浸游戏体验</strong><small>高帧率、性能释放、散热稳定</small></button>
+      </div>
+    </section>
+    <footer id="about"><span>数智选 · 让选购回归真实需求</span><span>参考价格会随市场变化，请以实际购买页面为准</span></footer>
+  </div>
+
+  <script>
+    const categories = [
+      { id: 'phone', icon: '📱', name: '手机' }, { id: 'laptop', icon: '💻', name: '笔记本' }, { id: 'tablet', icon: '🖥️', name: '平板' },
+      { id: 'camera', icon: '📷', name: '相机' }, { id: 'audio', icon: '🎧', name: '耳机' }, { id: 'watch', icon: '⌚', name: '智能穿戴' }
+    ];
+    const priorityOptions = ['性能', '影像', '续航', '便携', '性价比', '生态互联'];
+    const usageOptions = ['学习办公', '游戏娱乐', '拍摄创作', '日常通勤'];
+    const state = { category: 'laptop', budget: 5000, priorities: new Set(['性价比', '便携']), usages: new Set(['学习办公']), sort: 'match' };
+    const catalog = {
+      laptop: [
+        { name: '轻薄全能本', icon: '💻', min: 4200, price: '¥4,200 起', desc: '适合课程作业、网页办公与日常影音，轻巧好携带。', specs: ['14 英寸', '16GB 内存', '长续航'], tint: '#dbe6ff', tags: ['性价比','便携','续航','学习办公','日常通勤'] },
+        { name: '创作性能本', icon: '🧑‍💻', min: 7000, price: '¥7,000 起', desc: '为多任务、修图剪辑和开发场景留出性能余量。', specs: ['高性能芯片', '高色域屏', '扩展接口'], tint: '#e7dcff', tags: ['性能','生态互联','拍摄创作','学习办公'] },
+        { name: '高刷游戏本', icon: '🎮', min: 7800, price: '¥7,800 起', desc: '性能释放更积极，适合大型游戏与图形工作。', specs: ['独立显卡', '高刷新屏', '强化散热'], tint: '#d8faf2', tags: ['性能','游戏娱乐','性价比'] }
+      ],
+      phone: [
+        { name: '均衡旗舰手机', icon: '📱', min: 4200, price: '¥4,200 起', desc: '屏幕、性能与影像保持均衡，适合长期主力使用。', specs: ['旗舰芯片', '高亮屏幕', '快充'], tint: '#dbe6ff', tags: ['性能','影像','续航','生态互联','日常通勤'] },
+        { name: '影像长焦旗舰', icon: '📸', min: 5800, price: '¥5,800 起', desc: '更重视人像、夜景和远景记录，旅行拍摄更从容。', specs: ['大底主摄', '长焦镜头', '防抖'], tint: '#f8def0', tags: ['影像','续航','拍摄创作','日常通勤'] },
+        { name: '性能游戏手机', icon: '⚡', min: 3400, price: '¥3,400 起', desc: '把预算更多放在芯片、散热和高帧体验上。', specs: ['性能芯片', '大电池', '高刷屏'], tint: '#d8faf2', tags: ['性能','续航','性价比','游戏娱乐'] }
+      ],
+      tablet: [
+        { name: '学习生产力平板', icon: '🖥️', min: 2800, price: '¥2,800 起', desc: '笔记、网课、文档批注与分屏处理都很顺手。', specs: ['11 英寸', '手写笔支持', '键盘扩展'], tint: '#e7dcff', tags: ['便携','性价比','学习办公','日常通勤'] },
+        { name: '创作大屏平板', icon: '✍️', min: 5200, price: '¥5,200 起', desc: '大屏与低延迟书写更适合插画、设计和精细批注。', specs: ['高素质大屏', '低延迟笔', '高性能'], tint: '#f8def0', tags: ['性能','便携','拍摄创作','学习办公'] },
+        { name: '影音娱乐平板', icon: '🍿', min: 1900, price: '¥1,900 起', desc: '大屏追剧、轻度游戏和家庭共享的高性价比选择。', specs: ['高刷新屏', '四扬声器', '大电池'], tint: '#d8faf2', tags: ['续航','性价比','游戏娱乐'] }
+      ],
+      camera: [
+        { name: '随身旅行相机', icon: '📷', min: 3800, price: '¥3,800 起', desc: '便携机身搭配可靠自动对焦，适合记录日常旅途。', specs: ['轻巧机身', '4K 视频', '快速对焦'], tint: '#dbe6ff', tags: ['便携','影像','续航','拍摄创作','日常通勤'] },
+        { name: '进阶创作微单', icon: '🎥', min: 6800, price: '¥6,800 起', desc: '更好的画质、镜头系统和视频规格，支持持续创作。', specs: ['大尺寸传感器', '镜头扩展', '专业视频'], tint: '#f8def0', tags: ['性能','影像','拍摄创作'] },
+        { name: '运动记录相机', icon: '🏄', min: 2200, price: '¥2,200 起', desc: '防抖、防水、随手安装，适合运动与第一视角记录。', specs: ['强防抖', '防水机身', '广角'], tint: '#d8faf2', tags: ['影像','便携','性价比','拍摄创作'] }
+      ],
+      audio: [
+        { name: '降噪通勤耳机', icon: '🎧', min: 800, price: '¥800 起', desc: '主动降噪与舒适佩戴兼顾，适合地铁、办公室和长途出行。', specs: ['主动降噪', '多设备连接', '长续航'], tint: '#dbe6ff', tags: ['续航','便携','生态互联','日常通勤'] },
+        { name: '高解析头戴耳机', icon: '🎵', min: 1800, price: '¥1,800 起', desc: '更宽阔的声场与细节表现，适合沉浸式音乐和影音。', specs: ['高解析单元', '空间音频', '舒适耳罩'], tint: '#e7dcff', tags: ['性能','续航','游戏娱乐'] },
+        { name: '低延迟游戏耳机', icon: '🎙️', min: 500, price: '¥500 起', desc: '连接稳定、语音清晰，让团队协作和游戏节奏更顺畅。', specs: ['低延迟', '清晰麦克风', '轻量设计'], tint: '#d8faf2', tags: ['性价比','便携','游戏娱乐'] }
+      ],
+      watch: [
+        { name: '全能健康手表', icon: '⌚', min: 1500, price: '¥1,500 起', desc: '日常健康监测、运动记录与提醒功能比较均衡。', specs: ['健康监测', '多运动模式', '防水'], tint: '#dbe6ff', tags: ['续航','生态互联','日常通勤'] },
+        { name: '专业运动手表', icon: '🏃', min: 2600, price: '¥2,600 起', desc: '定位、训练数据和长续航更适合跑步骑行与户外活动。', specs: ['双频定位', '训练分析', '长续航'], tint: '#d8faf2', tags: ['续航','性能','日常通勤'] },
+        { name: '轻量智能手环', icon: '✨', min: 300, price: '¥300 起', desc: '预算友好，满足基础运动、睡眠和消息提醒需求。', specs: ['轻量佩戴', '睡眠监测', '基础防水'], tint: '#e7dcff', tags: ['性价比','便携','日常通勤'] }
+      ]
+    };
+    const insights = {
+      laptop: '笔记本不必一味追求顶配。优先保证内存、屏幕和便携性，通常能让三到五年的使用体验更稳定。',
+      phone: '手机选择中，影像与续航往往是每天感知最强的差异；性能则要结合你常玩的游戏和保留年限。',
+      tablet: '平板是否值得买，关键在于你会不会同时搭配手写笔或键盘，把它放进真实的学习与工作流程。',
+      camera: '相机的预算建议预留一部分给镜头、存储卡和备用电池，它们同样决定实际的拍摄体验。',
+      audio: '耳机的佩戴舒适度与连接稳定性比纸面参数更影响长期使用，建议优先关注自己的通勤与设备组合。',
+      watch: '智能手表最适合选择能无感融入日常的型号：佩戴舒适、续航够用、与手机生态相容。'
+    };
+    const $ = s => document.querySelector(s);
+    function renderOptions() {
+      $('#categories').innerHTML = categories.map(c => `<button class="category-btn ${c.id === state.category ? 'active' : ''}" data-category="${c.id}"><span>${c.icon}</span><small>${c.name}</small></button>`).join('');
+      $('#priorities').innerHTML = priorityOptions.map(x => `<button class="chip ${state.priorities.has(x) ? 'active' : ''}" data-priority="${x}">${x}</button>`).join('');
+      $('#usages').innerHTML = usageOptions.map(x => `<button class="chip ${state.usages.has(x) ? 'active' : ''}" data-usage="${x}">${x}</button>`).join('');
+      document.querySelectorAll('[data-category]').forEach(el => el.onclick = () => { state.category = el.dataset.category; renderOptions(); renderResults(); });
+      document.querySelectorAll('[data-priority]').forEach(el => el.onclick = () => toggle(state.priorities, el.dataset.priority));
+      document.querySelectorAll('[data-usage]').forEach(el => el.onclick = () => toggle(state.usages, el.dataset.usage));
+    }
+    function toggle(set, value) { set.has(value) ? set.delete(value) : set.add(value); renderOptions(); renderResults(); }
+    function score(item) {
+      const selected = [...state.priorities, ...state.usages];
+      const matched = selected.filter(x => item.tags.includes(x)).length;
+      const budgetFit = state.budget >= item.min ? 19 : Math.max(0, 19 - Math.ceil((item.min - state.budget) / 500) * 3);
+      return Math.min(98, 61 + matched * 6 + budgetFit);
+    }
+    function renderResults() {
+      const picks = catalog[state.category].map(item => ({ ...item, score: score(item) })).sort((a,b) => state.sort === 'price' ? a.min-b.min : b.score-a.score);
+      $('#recommendations').innerHTML = picks.map((item, index) => `<article class="recommendation" style="animation-delay:${index * 70}ms"><div class="device-art" style="--tint:${item.tint}">${item.icon}</div><div class="device-info"><div class="device-heading"><h3>${item.name}</h3>${index === 0 ? '<span class="tag">最推荐</span>' : ''}</div><p>${item.desc}</p><div class="specs">${item.specs.map(s => `<span>${s}</span>`).join('')}</div></div><div class="score"><b>${item.score}%</b><span>需求匹配</span><div style="font-size:12px;color:#687188;margin-top:7px;font-weight:700">${item.price}</div></div></article>`).join('');
+      $('#resultCount').textContent = picks.length;
+      $('#insightText').textContent = insights[state.category];
+    }
+    function loadScenario(name) {
+      const scenarios = {
+        student: { category: 'laptop', budget: 5000, priorities: ['性价比','便携','续航'], usages: ['学习办公','日常通勤'] },
+        creator: { category: 'camera', budget: 7500, priorities: ['影像','性能'], usages: ['拍摄创作'] },
+        travel: { category: 'phone', budget: 6000, priorities: ['影像','续航','便携'], usages: ['拍摄创作','日常通勤'] },
+        gaming: { category: 'laptop', budget: 9000, priorities: ['性能','性价比'], usages: ['游戏娱乐'] }
+      };
+      const p = scenarios[name]; Object.assign(state, { category: p.category, budget: p.budget, priorities: new Set(p.priorities), usages: new Set(p.usages) });
+      $('#budget').value = state.budget; $('#budgetValue').textContent = `¥${state.budget.toLocaleString()}`; renderOptions(); renderResults(); $('#finder').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    $('#budget').oninput = e => { state.budget = +e.target.value; $('#budgetValue').textContent = `¥${state.budget.toLocaleString()}`; renderResults(); };
+    $('#findBtn').onclick = () => { renderResults(); document.querySelector('.results').animate([{ transform: 'scale(.985)', opacity: .55 }, { transform: 'scale(1)', opacity: 1 }], { duration: 300, easing: 'ease-out' }); };
+    $('#sortBtn').onclick = () => { state.sort = state.sort === 'match' ? 'price' : 'match'; $('#sortBtn').textContent = state.sort === 'match' ? '按匹配度排序 ↓' : '按参考预算排序 ↓'; renderResults(); };
+    renderOptions(); renderResults();
+  </script>
+</body>
+</html>
